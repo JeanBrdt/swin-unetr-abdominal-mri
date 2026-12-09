@@ -1,5 +1,5 @@
+# PyTorch avec CUDA : pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
 monai
-torch
 nibabel
 numpy
 matplotlib
