@@ -8,7 +8,11 @@ __MACOSX/
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
-outputs/**
-!outputs/*/
-!outputs/**/.gitkeep
 ./venv
+
+figures/
+
+# sorties locales des scripts (à conserver : copier dans resultats/)
+outputs/
+runs*/
+/results_*.md

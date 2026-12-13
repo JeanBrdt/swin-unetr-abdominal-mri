@@ -31,53 +31,55 @@ Métrique : **score Dice**, par organe, sur les 4 examens de test.
 
 Placer les fichiers `*-T2SPIR-src.nii.gz` et `*-T2SPIR-mask.nii.gz` dans `chaos-data/` (ce dossier est ignoré par git).
 
+## Stratégie
+
+- **Même protocole pour les trois modèles** (« sara », issu de `notebooks/notebook_prefinal.ipynb`) : voxels 1,5 × 1,5 × 2 mm, blocs 64³, 8000 itérations, AdamW `lr 1e-4`, Dice + entropie croisée.
+- **Validation croisée à 4 folds** sur les 8 examens avec masques : {13,19}, {1,2}, {3,5}, {8,10}.
+- **Chiffre présenté** : Dice à la dernière itération, avec plus grande composante connexe par organe, moyenne ± écart-type sur 8 patients.
+- **Test** (21, 22, 32, 39) : une seule évaluation, à la fin.
+
+## Résultats
+
+Validation croisée, 8 patients (détails dans [`resultats/`](resultats/)) :
+
+| Modèle | Foie | Rein D | Rein G | Rate | Moyenne |
+|---|---|---|---|---|---|
+| U-Net | 88,7 ± 4,5 | 89,1 ± 4,9 | 84,7 ± 10,4 | 77,1 ± 21,2 | 84,9 ± 7,1 |
+| Swin UNETR (depuis zéro) | à faire | | | | |
+| Swin UNETR (pré-entraîné) | à faire | | | | |
+
+## Lancer les expériences (PowerShell, depuis la racine, venv activé)
+
+```powershell
+$D = "C:\chemin\vers\chaos-data"
+.\run_folds.ps1 -Data $D -Only unet              # ou swin_pretrained, swin_scratch_f48
+```
+
+Un run terminé est sauté. Les poids `model_swinvit.pt` (tutoriel MONAI) se placent à la racine. Autres commandes : [`USAGE.md`](USAGE.md).
+
 ## Structure du dépôt
 
 ```
-.
-├── README.md
-├── requirements.txt
-├── project.ipynb        # notebook fourni (baseline random forest, calcul du Dice)
-├── notebooks/           # nos expériences (exploration, U-Net, Swin UNETR)
-├── src/                 # code réutilisable
-│   ├── config.py        # chemins, découpage train/val/test, étiquettes
-│   ├── data.py          # chargement et transformations MONAI
-│   ├── models.py        # U-Net, Swin UNETR
-│   ├── train.py         # boucle d'entraînement commune
-│   └── evaluate.py      # inférence fenêtre glissante, Dice, visualisations
-├── docs/                # restitution bibliographique
-│   └── figures/
-├── chaos-data/          # données (non versionnées)
-└── outputs/             # poids, prédictions, logs (non versionnés)
+README.md, USAGE.md, requirements.txt
+train.py, evaluate.py        entraînement et évaluation d'un modèle
+run_folds.ps1, cv_report.py  validation croisée et synthèse
+run_all.ps1, make_report.py  découpage unique (13, 19), figures
+src/                         data.py (protocoles), models.py
+notebooks/                   exploration et notebook Swin UNETR
+project.ipynb                notebook fourni (baseline)
+resultats/                   résultats à conserver
+chaos-data/                  données (non versionnées)
 ```
 
 ## Installation
 
 ```bash
-git clone <url-du-depot>
+git clone https://github.com/JeanBrdt/swin-unetr-abdominal-mri
 cd swin-unetr-abdominal-mri
 pip install -r requirements.txt
 ```
 
-Un GPU est nécessaire pour entraîner les réseaux (Google Colab convient).
-
-## Méthode
-
-- **Prétraitement :** normalisation d'intensité, recadrage du fond, padding en z (tailles multiples de 32), crops 3D guidés par les étiquettes (`RandCropByPosNegLabeld`) pour compenser le fort déséquilibre (fond ≈ 70 % du volume, reins et rate < 1 % chacun).
-- **Perte :** Dice + entropie croisée.
-- **Inférence :** fenêtre glissante (`sliding_window_inference`) sur le volume entier.
-- **Validation :** examens 13 et 19 mis de côté pendant les expériences. Les examens de test ne servent qu'à l'évaluation finale.
-
-## Résultats
-
-*À compléter : tableau des Dice par organe et par modèle.*
-
-| Modèle | Foie | Rein D | Rein G | Rate | Moyenne |
-|---|---|---|---|---|---|
-| Random forest (baseline) | | | | | |
-| U-Net | | | | | |
-| Swin UNETR (depuis zéro) | | | | | |
-| Swin UNETR (pré-entraîné) | | | | | |
+Un GPU est nécessaire (8 Go suffisent pour le U-Net).
 
 ## Planning
 

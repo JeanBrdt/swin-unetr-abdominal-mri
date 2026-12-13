@@ -32,3 +32,16 @@ python make_report.py --split test
 - Les poids pré-entraînés `model_swinvit.pt` viennent du tutoriel MONAI BTCV (non versionnés).
 - Si la mémoire GPU manque (8 Go) : `--batch 1` ou `--feature_size 12`.
 - Les checkpoints `*.pt` et le dossier `runs/` ne doivent pas être poussés (voir `.gitignore`).
+
+## Protocole de Sara (U-Net / Swin avec son prétraitement)
+
+`--protocol sara` reprend le notebook de Sara : voxels 1,5 × 1,5 × 2 mm, normalisation percentiles 1 à 99 %,
+crops 64³ équilibrés par classe (fond 40 %, organes 15 % chacun), 8000 itérations, validation tous les 400 pas,
+fenêtre glissante 96³ (recouvrement 25 %), taux d'apprentissage réduit si le Dice stagne. Le Dice est calculé
+dans l'espace rééchantillonné, brut ET avec plus grande composante connexe (comme chez elle).
+
+```powershell
+.\run_all.ps1 -Protocol sara -Only unet -Data C:\...\chaos-data          # U-Net, 8000 itérations
+.\run_all.ps1 -Protocol sara -Only unet -Iters 2000 -Data C:\...\chaos-data  # U-Net, 2000 itérations
+```
+Les résultats vont dans `runs_sara/` (tableau `results_val_sara.md`, figures dans `figures/sara/`).
