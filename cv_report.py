@@ -29,6 +29,6 @@ for h in sorted(glob.glob(f"{a.root}/fold*/*/history.csv")):
         warn.append(f"ATTENTION : perte nan dans {os.path.dirname(h)}, résultat à ne pas utiliser")
 
 txt = "\n".join(out + warn)
-name = "results_cv.md" if a.root == "runs_cv" else f"results_{os.path.basename(a.root)}.md"
+name = f"results_{os.path.basename(a.root).replace('runs_', '')}.md"
 open(name, "w", encoding="utf-8").write(txt + "\n")
 print(txt)

@@ -34,17 +34,17 @@ Placer les fichiers `*-T2SPIR-src.nii.gz` et `*-T2SPIR-mask.nii.gz` dans `chaos-
 ## Stratégie
 
 - **Même protocole pour les trois modèles** (« sara », issu de `notebooks/notebook_prefinal.ipynb`) : voxels 1,5 × 1,5 × 2 mm, blocs 64³, 8000 itérations, AdamW `lr 1e-4`, Dice + entropie croisée.
-- **Validation croisée à 4 folds** sur les 8 examens avec masques : {13,19}, {1,2}, {3,5}, {8,10}.
+- **Validation croisée à 4 folds** sur les 8 examens avec masques : {2,10}, {1,19}, {3,8}, {5,13}.
 - **Chiffre présenté** : Dice à la dernière itération, avec plus grande composante connexe par organe, moyenne ± écart-type sur 8 patients.
 - **Test** (21, 22, 32, 39) : une seule évaluation, à la fin.
 
 ## Résultats
 
-Validation croisée, 8 patients (détails dans [`resultats/`](resultats/)) :
+Validation croisée sur les folds de l'équipe, 8 patients (détails dans [`resultats/`](resultats/)) :
 
 | Modèle | Foie | Rein D | Rein G | Rate | Moyenne |
 |---|---|---|---|---|---|
-| U-Net | 88,7 ± 4,5 | 89,1 ± 4,9 | 84,7 ± 10,4 | 77,1 ± 21,2 | 84,9 ± 7,1 |
+| U-Net | 87,6 ± 4,4 | 87,7 ± 6,2 | 80,2 ± 16,2 | 71,2 ± 20,4 | 81,7 ± 8,5 |
 | Swin UNETR (depuis zéro) | à faire | | | | |
 | Swin UNETR (pré-entraîné) | à faire | | | | |
 
