@@ -11,11 +11,11 @@ $env:PYTHONIOENCODING = "utf-8"
 $env:PYTHONWARNINGS = "ignore"
 if (($Only.Count -eq 0 -or $Only -contains "swin_pretrained") -and -not (Test-Path $Pretrained)) { Write-Host "Poids introuvables : $Pretrained" -ForegroundColor Red; exit 1 }
 
-# folds de l'equipe (notebooks/02_preprocessing_simple.ipynb)
-$folds = @( @(2, 10), @(1, 19), @(3, 8), @(5, 13) )
-$root = "runs_cv_equipe"
+# folds de la validation croisee de Sara (notebooks/notebook_final.ipynb)
+$folds = @( @(13, 19), @(1, 2), @(3, 5), @(8, 10) )
+$root = "runs_cv"
 $iterArgs = @()
-if ($Quick) { $root = "runs_cv_quick"; $folds = @(, @(2, 10)); $iterArgs = @("--iters", "30", "--val_every", "30") }
+if ($Quick) { $root = "runs_cv_quick"; $folds = @(, @(13, 19)); $iterArgs = @("--iters", "30", "--val_every", "30") }
 
 # lr = 1e-4 (defaut de train.py) pour les trois modeles
 $models = [ordered]@{
