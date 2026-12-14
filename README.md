@@ -45,7 +45,7 @@ Validation croisée sur les folds de l'équipe, 8 patients (détails dans [`resu
 | Modèle | Foie | Rein D | Rein G | Rate | Moyenne |
 |---|---|---|---|---|---|
 | U-Net | 87,6 ± 4,4 | 87,7 ± 6,2 | 80,2 ± 16,2 | 71,2 ± 20,4 | 81,7 ± 8,5 |
-| Swin UNETR (depuis zéro) | à faire | | | | |
+| Swin UNETR (depuis zéro) | 89,2 ± 4,7 | 91,8 ± 3,0 | 90,1 ± 4,3 | 61,9 ± 37,4 | 83,2 ± 9,7 |
 | Swin UNETR (pré-entraîné) | à faire | | | | |
 
 ## Lancer les expériences (PowerShell, depuis la racine, venv activé)
